@@ -99,46 +99,5 @@ Users:
 
 - `GET /api/users`
 
-## Railway Deployment
-
-Railway currently lists a Free plan at `$0/mo` with limited included resources. Keep the deployment small, use one web service plus one PostgreSQL database, and watch usage in Railway's dashboard so it stays within the free allowance.
-
-1. Push this project to GitHub.
-
-2. In Railway, create a new project from the GitHub repo.
-
-3. Add a PostgreSQL database in the same Railway project.
-
-4. Set environment variables on the web service:
-
-```env
-DATABASE_URL=${{Postgres.DATABASE_URL}}
-JWT_SECRET=your-long-random-secret
-NODE_ENV=production
 ```
 
-5. Railway will use `railway.json`:
-
-- Build: `npm run build`
-- Start: `npm run db:deploy && npm run start`
-
-6. Open the generated Railway domain. The Express server serves both the REST API and the built React app.
-
-7. Optional demo data:
-
-Run this once from Railway shell or locally against the Railway database:
-
-```bash
-npm run db:seed
-```
-
-## Submission Checklist
-
-- Live Railway URL
-- GitHub repository URL
-- README included
-- 2-5 minute demo video showing signup/login, project creation, team management, task assignment, status updates, dashboard, and role restrictions
-
-## Notes
-
-For a completely free submission, do not add paid Railway services, keep only one app service and one small PostgreSQL instance, and monitor the Railway usage page. Pricing can change, so confirm the current free allowance before final submission.
